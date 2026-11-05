@@ -1,0 +1,203 @@
+Tapi lebih bagus lagi memakai debounce + AbortController.
+
+10. CRUD Pegawai juga bisa dibuat lebih DRY
+Sekarang ada:
+
+handleTambah()
+handleUpdate()
+handleDelete()
+
+Saya lebih menyarankan:
+
+crud.js
+├── handleSubmit()
+├── handleDelete()
+├── validateForm()
+├── showValidation()
+└── clearValidation()
+
+Kemudian:
+
+handleSubmit()
+
+menentukan apakah:
+
+create
+
+atau:
+
+update
+
+berdasarkan ID.
+
+Secara konsep:
+
+const id = form.querySelector('[data-register-user-id]')?.value.trim()
+
+const endpoint = id
+  ? `${BASE_URL}/admin/pegawai/update`
+  : `${BASE_URL}/admin/pegawai/store`
+
+Ini jauh lebih maintainable.
+
+-------------------------------------------
+7. statePegawai.js dan uiStatePegawai.js agak redundant
+Sekarang:
+
+statePegawai.js
+uiStatePegawai.js
+
+statePegawai.js:
+
+export function initPegawaiState() {
+  const params = new URLSearchParams(window.location.search)
+
+  uiStatePegawai.page = Number(params.get('page')) || 1
+  uiStatePegawai.keyword = params.get('keyword') || ''
+}
+
+Sedangkan:
+
+export const uiStatePegawai = {
+  keyword: '',
+  page: 1,
+}
+
+Sebenarnya bisa disederhanakan.
+
+Misalnya:
+
+export const uiStatePegawai = {
+  keyword: new URLSearchParams(location.search).get('keyword') || '',
+  page: Number(new URLSearchParams(location.search).get('page')) || 1
+}
+
+atau lebih bagus lagi:
+
+export function createPegawaiState() {
+  const params = new URLSearchParams(location.search)
+
+  return {
+    keyword: params.get('keyword') || '',
+    page: Number(params.get('page')) || 1
+  }
+}
+
+Kemudian state benar-benar menjadi satu sumber.
+-----------------------------------------------------
+6. loadPegawai() punya recursive reload
+Ini:
+
+if (uiStatePegawai.page !== data.pagination.current_page) {
+  uiStatePegawai.page = data.pagination.current_page
+  updatePegawaiURL()
+
+  return loadPegawai()
+}
+
+Secara konsep masuk akal.
+
+Misalnya user meminta:
+
+?page=99
+
+padahal cuma ada 5 halaman.
+
+Backend mengembalikan:
+
+current_page = 5
+
+lalu frontend request ulang halaman 5.
+
+Tetapi lebih baik kalau backend langsung mengembalikan data untuk page yang sudah dinormalisasi, sehingga frontend tidak perlu melakukan request kedua.
+
+Misalnya:
+
+GET ?page=99
+       ↓
+backend normalize
+       ↓
+page = 5
+       ↓
+return data page 5
+
+Frontend cukup:
+
+uiStatePegawai.page = data.pagination.current_page
+updatePegawaiURL()
+
+renderTable(data)
+
+Tidak perlu recursive fetch.
+====================================
+5. Ada bug potensial di handleTambah()
+Ini:
+
+const kode = await generateKode()
+
+dilakukan ketika halaman tambah dibuka.
+
+Kemudian:
+
+kode_pegawai.value = kode.kode_pegawai
+login_id.value = kode.kode_pegawai
+
+Masalahnya, kalau request gagal:
+
+fetch(...)
+
+atau response bukan JSON valid, form bisa error sebelum user melakukan apa-apa.
+
+Lebih baik ada error handling:
+
+async function generateKode() {
+  try {
+    const response = await fetch(...)
+    
+    if (!response.ok) {
+      throw new Error('Gagal generate kode')
+    }
+
+    return await response.json()
+  } catch (error) {
+    console.error(error)
+  }
+}
+===================================
+12. Ada masalah XSS pada rendering HTML
+Ini cukup penting.
+
+Contohnya:
+
+suggestion.innerHTML = data.users.map(item => `
+  <div data-keyword="${item.nama_lengkap}">
+    ${item.nama_lengkap}
+  </div>
+`).join('')
+
+dan:
+
+tbody.innerHTML = data.users.map(user => `
+  <td>${user.nama_lengkap}</td>
+`).join('')
+
+Kalau data dari server tidak benar-benar trusted/escaped, innerHTML bisa menjadi XSS vector.
+
+Contoh data:
+
+<img src=x onerror=alert(1)>
+
+Sebaiknya:
+
+server tetap melakukan escaping sesuai kebutuhan, dan/atau
+
+frontend menggunakan textContent untuk data user-generated.
+
+Ini berlaku terutama untuk:
+
+nama_lengkap
+name
+role
+login_id
+===========================================================
+singkat saja, ke masalah Kalau data dari server tidak benar-benar trusted/escaped, innerHTML bisa menjadi XSS vector.
