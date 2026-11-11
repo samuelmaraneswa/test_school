@@ -2,6 +2,9 @@ import { initCRUDPegawai } from "./admin/pegawai/crud.js";
 import { loadPegawai } from "./admin/pegawai/loadPegawai.js";
 import { initSearchPegawai } from "./admin/pegawai/pegawaiSearch.js";
 import { initPegawaiState } from "./admin/pegawai/statePegawai.js";
+import { initCRUDSemester } from "./admin/semester/crud.js";
+import { initSearchSemester } from "./admin/semester/search.js";
+import { initTableSemester } from "./admin/semester/table.js";
 import { initCRUDTahunAjaran } from "./admin/tahun_ajaran/crud.js";
 import { initSearch } from "./admin/tahun_ajaran/search.js";
 import { initTable } from "./admin/tahun_ajaran/table.js";
@@ -17,4 +20,9 @@ export function initFunctions(){
   initTable()
   initCRUDTahunAjaran()
   initSearch()
+
+  // semester
+  initCRUDSemester()
+  initTableSemester()
+  initSearchSemester()
 }

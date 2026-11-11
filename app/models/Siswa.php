@@ -2,16 +2,14 @@
 
 namespace App\Models;
 
-use App\Core\Database;
 use PDO;
 
 class Siswa{
   private PDO $db;
 
-  public function __construct()
+  public function __construct(PDO $pdo)
   {
-    $database = new Database;
-    $this->db = $database->connect();
+    $this->db = $pdo;
   }
 
   public function findByUserId(int $id){

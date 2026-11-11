@@ -2,14 +2,21 @@
 
 namespace App\Core;
 
+use PDO;
+
 class App
 {
   private object $controller;
   private string $method = 'index';
   private array $params = [];
 
+  private PDO $pdo;
+
   public function __construct()
   {
+    $database = new Database;
+    $this->pdo = $database->connect();
+
     error_log('REQUEST URI: ' . $_SERVER['REQUEST_URI']);
     $url = $this->parseURL();
 
@@ -49,7 +56,7 @@ class App
 
       if (class_exists($controllerClass)) {
 
-        $this->controller = new $controllerClass();
+        $this->controller = new $controllerClass($this->pdo);
 
         unset($url[0], $url[1]);
 
@@ -68,7 +75,7 @@ class App
 
       if (class_exists($controllerClass)) {
 
-        $this->controller = new $controllerClass();
+        $this->controller = new $controllerClass($this->pdo);
 
         unset($url[0]);
 

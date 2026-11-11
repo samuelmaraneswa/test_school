@@ -3,14 +3,12 @@
 namespace App\Models;
 
 use PDO;
-use App\Core\Database;
 
 class User {
   private PDO $db;
 
-  public function __construct() {
-    $database = new Database;
-    $this->db = $database->connect();
+  public function __construct(PDO $pdo) {
+    $this->db = $pdo;
   }
 
   public function findByUsername(string $username){
@@ -115,7 +113,7 @@ class User {
   //   return $stmt->fetch(PDO::FETCH_ASSOC);
   // }
 
-  public function findUserIdById($id)
+  public function findUserIdById(int $id)
   {
     $sql = "select * from users where id = :id limit 1";
     $stmt = $this->db->prepare($sql);

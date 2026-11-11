@@ -67,7 +67,7 @@ export async function initTable(page = null){
           </button>
         </td>
       </tr>
-    `).join('')
+    `).join('') 
 
     initPagination(data.pagination, initTable)
 

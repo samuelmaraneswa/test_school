@@ -1,16 +1,14 @@
 <?php
 namespace App\Models;
 
-use App\Core\Database;
 use PDO;
 
 class TahunAjaran{
   private PDO $db;
 
-  public function __construct()
+  public function __construct(PDO $pdo)
   {
-    $database = new Database;
-    $this->db = $database->connect();
+    $this->db = $pdo;
   }
 
   public function getAll(int $page, int $limit)
@@ -21,6 +19,14 @@ class TahunAjaran{
 
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+  
+  public function getAllForSelect()
+  {
+    $stmt = $this->db->prepare("select * from tahun_ajaran order by tanggal_mulai desc");
+
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
@@ -73,7 +79,13 @@ class TahunAjaran{
 
   public function toggle(int $id, int $status)
   {
+    if($status === 1){
+      $stmt = $this->db->prepare("update tahun_ajaran set is_active = 0");
+      $stmt->execute();
+    }
+
     $stmt = $this->db->prepare("update tahun_ajaran set is_active = :status where id = :id");
+
     return $stmt->execute(['id' => $id, 'status' => $status]);
   }
 

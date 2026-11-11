@@ -1,6 +1,6 @@
 export function initPagination(data, onChange){
   const pagination = document.querySelector('[data-pagination="tahun_ajaran"]')
-  if(!pagination) return
+  if(!pagination) return 
 
   const {current_page, total_pages} = data
 

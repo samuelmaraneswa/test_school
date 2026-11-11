@@ -148,7 +148,6 @@ function handleToggle(){
     if(!button) return
 
     const result = await showWarning('Apakah kamu yakin ingin mengubah status aktivasi tahun ajaran ini?')
-
     if(!result.isConfirmed) return
 
     const id = button.dataset.id

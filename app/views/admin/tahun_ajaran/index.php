@@ -15,7 +15,7 @@
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
 
-        <div class="hidden absolute w-full bg-white shadow border border-gray-300 rounded overflow-hidden max-h-90 overflow-y-auto" data-search-suggestion>test</div>
+        <div class="hidden absolute w-full bg-white shadow border border-gray-300 rounded overflow-hidden max-h-90 overflow-y-auto" data-search-suggestion></div>
       </form>
     </div>
 

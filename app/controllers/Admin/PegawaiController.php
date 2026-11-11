@@ -5,14 +5,15 @@ namespace App\Controllers\Admin;
 use App\Core\Controller;
 use App\Middleware\AuthMiddleware;
 use finfo;
+use PDO;
 use PDOException;
 use RuntimeException;
 use Throwable;
 
 class PegawaiController extends Controller{
-  public function __construct()
+  public function __construct(PDO $pdo)
   {
-    parent::__construct();
+    parent::__construct($pdo);
 
     AuthMiddleware::handle();
   }

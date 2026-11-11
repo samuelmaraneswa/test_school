@@ -20,6 +20,12 @@
       Tahun Ajaran
     </a>
   </div>
+  
+  <div class="">
+    <a href="<?= BASE_URL ?>/admin/semester" class="flex items-center justify-between w-full px-4 py-2 border-t border-b border-gray-200 cursor-pointer hover:bg-white hover:text-black" data-action="navigate-admin">
+      Semester
+    </a>
+  </div>
 
   <?php if (($authUser['role'] ?? '') === 'admin'): ?>
     <a href="<?= BASE_URL ?>/admin/artikels" class="block border-b border-gray-200 px-4 py-2 hover:bg-white hover:text-black" data-action="navigate-admin">Artikel</a>

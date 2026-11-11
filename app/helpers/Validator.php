@@ -166,6 +166,19 @@ class Validator
               }
             }
             break;
+
+          case 'exists':
+            [$table, $column] = explode(',', $parameter, 2);
+
+            $sql = "SELECT COUNT(*) FROM {$table} WHERE {$column} = :value";
+
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute(['value' => $value]);
+
+            if ($stmt->fetchColumn() == 0) {
+              $this->errors[$field] = "{$field} tidak ditemukan.";
+            }
+            break;
         }
       }
     }

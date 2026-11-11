@@ -407,6 +407,9 @@
   .h-80 {
     height: calc(var(--spacing) * 80);
   }
+  .h-130 {
+    height: calc(var(--spacing) * 130);
+  }
   .max-h-50 {
     max-height: calc(var(--spacing) * 50);
   }
@@ -421,6 +424,12 @@
   }
   .max-h-90 {
     max-height: calc(var(--spacing) * 90);
+  }
+  .max-h-120 {
+    max-height: calc(var(--spacing) * 120);
+  }
+  .max-h-130 {
+    max-height: calc(var(--spacing) * 130);
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
@@ -741,6 +750,9 @@
   .bg-green-600 {
     background-color: var(--color-green-600);
   }
+  .bg-green-700 {
+    background-color: var(--color-green-700);
+  }
   .bg-indigo-500 {
     background-color: var(--color-indigo-500);
   }
@@ -755,6 +767,9 @@
   }
   .bg-red-600 {
     background-color: var(--color-red-600);
+  }
+  .bg-red-700 {
+    background-color: var(--color-red-700);
   }
   .bg-white {
     background-color: var(--color-white);
@@ -909,11 +924,17 @@
   .text-gray-500 {
     color: var(--color-gray-500);
   }
+  .text-green-100 {
+    color: var(--color-green-100);
+  }
   .text-green-300 {
     color: var(--color-green-300);
   }
   .text-green-700 {
     color: var(--color-green-700);
+  }
+  .text-red-100 {
+    color: var(--color-red-100);
   }
   .text-red-300 {
     color: var(--color-red-300);
@@ -1046,10 +1067,24 @@
       }
     }
   }
+  .hover\:bg-green-600 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-green-600);
+      }
+    }
+  }
   .hover\:bg-green-700 {
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-green-700);
+      }
+    }
+  }
+  .hover\:bg-red-500 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-red-500);
       }
     }
   }

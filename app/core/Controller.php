@@ -9,13 +9,12 @@ class Controller
   protected $sharedData = [];
   protected PDO $pdo;
 
-  public function __construct()
+  public function __construct(PDO $pdo)
   {
-    $database = new Database;
-    $this->pdo = $database->connect();
+    $this->pdo = $pdo;
     
     if(isset($_SESSION['user_id'])){
-      $userModel = new User();
+      $userModel = $this->model('User');
       $this->sharedData['authUser'] = $userModel->findById($_SESSION['user_id']);
     }
   }
@@ -24,7 +23,7 @@ class Controller
   {
     $modelClass = "App\\Models\\{$model}";
 
-    return new $modelClass();
+    return new $modelClass($this->pdo);
   }
 
   protected function view(string $view, array $data = []): void

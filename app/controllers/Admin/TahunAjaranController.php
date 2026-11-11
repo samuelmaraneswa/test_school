@@ -5,12 +5,13 @@ use App\Core\Controller;
 use App\Helpers\Validator;
 use App\Middleware\AuthMiddleware;
 use Override;
+use PDO;
 use Throwable;
 
 class TahunAjaranController extends Controller{
-  public function __construct()
+  public function __construct(PDO $pdo)
   {
-    parent::__construct();
+    parent::__construct($pdo);
 
     AuthMiddleware::handle();
   }
@@ -168,7 +169,7 @@ class TahunAjaranController extends Controller{
         exit;
       }
 
-      $this->model('TahunAjaran')->update($data);
+      $this->model('Semester')->update($data);
       
       echo json_encode([
         'success' => true,
@@ -205,7 +206,10 @@ class TahunAjaranController extends Controller{
     $id = $input['id'] ?? '';
 
     try{
-      $tahunAjaran = $this->model('TahunAjaran')->findById($id);
+      $tahunAjaranModel = $this->model('TahunAjaran');
+      $semesterModel = $this->model('Semester');
+
+      $tahunAjaran = $tahunAjaranModel->findById($id);
       if(!$tahunAjaran){
         echo json_encode(['success' => false, 'message' => 'Data tidak di temukan.']);
         exit;
@@ -213,12 +217,27 @@ class TahunAjaranController extends Controller{
 
       $newStatus = (int) $tahunAjaran['is_active'] === 1 ? 0 : 1;
 
-      $this->model('TahunAjaran')->toggle($id, $newStatus);
+      $this->pdo->beginTransaction();
+
+      if($newStatus === 1){
+        $semesterModel = $semesterModel->deactiveAll();
+      }else{
+        $semesterModel->deactiveByTahunAjaran($id);
+      }
+
+      $tahunAjaranModel->toggle($id, $newStatus);
+
+      $this->pdo->commit();
 
       $message = $newStatus === 1 ? 'Data berhasil di aktifkan.' : "Data berhasil di nonaktifkan.";
 
       echo json_encode(['success' => true, 'message' => $message]);
+      exit;
     }catch(Throwable $e){
+      if($this->pdo->inTransaction()){
+        $this->pdo->rollBack();
+      }
+
       echo json_encode([
         'success' => false,
         'message' => $e->getMessage()
