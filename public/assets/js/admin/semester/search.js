@@ -43,7 +43,7 @@ export function initSearchSemester(){
     try{
       const res = await fetch(`${BASE_URL}/admin/semester/search?keyword=${encodeURIComponent(keyword)}`)
       const data = await res.json()
-      console.log(data)
+      // console.log(data)
 
       if(data.semester.length === 0){
         suggestion.classList.remove('hidden')

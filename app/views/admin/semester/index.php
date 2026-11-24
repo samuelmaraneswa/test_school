@@ -65,7 +65,7 @@
 
         <div class="mt-4 w-full flex">
           <label for="nama" class="w-30 inline-block pt-1">Tahun Ajaran</label>
-          <span class="mr-2 pt-1">: </span>
+          <span class="mr-2 pt-1">: </span> 
 
           <div class="flex-1 flex-col">
             <select name="tahun_ajaran_id" id="tahun_ajaran" class="border border-gray-300 rounded focus:outline-none cursor-pointer w-full px-2 py-1" required>

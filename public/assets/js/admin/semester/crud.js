@@ -57,7 +57,7 @@ function handleSubmit(){
     try{
       const res = await fetch(`${BASE_URL}/admin/semester/show/${id}`)
       const data = await res.json()
-      // console.log(data)
+      // console.log(data) 
 
       if(!data.success){
         Swal.fire({

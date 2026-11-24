@@ -1,3 +1,6 @@
+import { initCRUDKelas } from "./admin/kelas/crud.js";
+import { initSearchKelas } from "./admin/kelas/search.js";
+import { initTableKelas } from "./admin/kelas/table.js";
 import { initCRUDPegawai } from "./admin/pegawai/crud.js";
 import { loadPegawai } from "./admin/pegawai/loadPegawai.js";
 import { initSearchPegawai } from "./admin/pegawai/pegawaiSearch.js";
@@ -25,4 +28,9 @@ export function initFunctions(){
   initCRUDSemester()
   initTableSemester()
   initSearchSemester()
+
+  // kelas
+  initCRUDKelas()
+  initTableKelas()
+  initSearchKelas()
 }

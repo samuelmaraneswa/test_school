@@ -3,7 +3,7 @@ import { clearValidation, showValidation } from "../../utils/validation.js"
 import { initTable } from "./table.js"
 
 export function initCRUDTahunAjaran(){
-  handleSubmit()
+  handleSubmit() 
   handleToggle()
 }
 

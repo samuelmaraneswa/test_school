@@ -20,7 +20,7 @@
       Tahun Ajaran
     </a>
   </div>
-  
+
   <div class="">
     <a href="<?= BASE_URL ?>/admin/semester" class="flex items-center justify-between w-full px-4 py-2 border-t border-b border-gray-200 cursor-pointer hover:bg-white hover:text-black" data-action="navigate-admin">
       Semester
@@ -33,14 +33,13 @@
 
   <div class="" data-submenu-wrapper>
     <button class="flex items-center justify-between w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-white hover:text-black" data-action="toggle-submenu">
-      <span>Jabatan</span>
+      <span>Kelas</span>
       <i class="fa-solid fa-chevron-down"></i>
     </button>
 
     <div class="hidden" data-submenu>
-      <a href="" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]">Admin</a>
-      <a href="" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]">Pegawai</a>
-      <a href="" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]">Siswa</a>
+      <a href="<?= BASE_URL ?>/admin/kelas" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Data Kelas</a>
+      <a href="" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]">Wali Kelas</a>
     </div>
   </div>
 

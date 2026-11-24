@@ -35,7 +35,7 @@ export function initSidebar() {
   document.addEventListener('click', async (e) => {
     const link = e.target.closest('[data-action="navigate-admin"]')
     if (!link) return
-
+// console.log('click')
     e.preventDefault()
 
     await navigateAdmin(link.href)

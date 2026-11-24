@@ -69,7 +69,7 @@ class AuthController extends Controller{
     echo json_encode([
       'redirect' => $redirect
     ]);
-  }
+  } 
 
   public function logout(){
     session_unset();
