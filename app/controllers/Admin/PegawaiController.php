@@ -86,7 +86,9 @@ class PegawaiController extends Controller{
 
   public function tambah()
   {
-    $this->dashboardView('admin/pegawai/tambah');
+    $jabatan = $this->model('Jabatan')->getAll();
+
+    $this->dashboardView('admin/pegawai/tambah', ['jabatan' => $jabatan]);
   }
 
   public function generateKode()
@@ -370,7 +372,7 @@ class PegawaiController extends Controller{
   //   }
   // }
 
-  public function store()
+  public function store() 
   {
     $avatar = null;
     $avatarPath = null;
@@ -393,7 +395,7 @@ class PegawaiController extends Controller{
       $data['login_id'] = $_POST['login_id'] ?? '';
       $data['kode_pegawai'] = $_POST['kode_pegawai'] ?? '';
       $data['role'] = $_POST['role'] ?? '';
-      $data['jabatan'] = $_POST['jabatan'] ?? '';
+      $data['jabatan_id'] = $_POST['jabatan_id'] ?? '';
       $data['nik'] = trim($_POST['nik'] ?? '') ?: null;
       $data['jenis_kelamin'] = $_POST['jenis_kelamin'] ?? '';
       $data['tempat_lahir'] = trim($_POST['tempat_lahir'] ?? '') ?: null;
@@ -554,6 +556,7 @@ class PegawaiController extends Controller{
   public function edit(int $id)
   {
     $data['user'] = $this->model('Pegawai')->getDetail($id);
+    $data['jabatan'] = $this->model('Jabatan')->getAll();
 
     $this->dashboardView('admin/pegawai/edit', $data);
   }
@@ -576,7 +579,7 @@ class PegawaiController extends Controller{
     $data['nama_lengkap'] = $_POST['nama_lengkap'] ?? '';
     $data['login_id'] = $_POST['login_id'] ?? '';
     $data['kode_pegawai'] = $_POST['kode_pegawai'] ?? '';
-    $data['jabatan'] = $_POST['jabatan'] ?? '';
+    $data['jabatan_id'] = $_POST['jabatan_id'] ?? '';
     $data['role'] = $_POST['role'] ?? '';
     $data['nik'] = trim($_POST['nik'] ?? '') ?: null;
     $data['jenis_kelamin'] = $_POST['jenis_kelamin'] ?? '';
@@ -602,6 +605,8 @@ class PegawaiController extends Controller{
         ]);
         exit;
       }
+
+      $data['avatar'] = $user['avatar'];
 
       $errors = [];
       if ($data['nik'] && $userModel->findByNik($data['nik'], $data['id'])) {

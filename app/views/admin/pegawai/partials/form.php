@@ -60,18 +60,19 @@
       <span class="mr-2 pt-1">:</span>
 
       <div class="flex-1">
-        <select name="jabatan" id="jabatan" class="w-full border border-gray-300 px-2 py-1 cursor-pointer rounded" data-register-user-jabatan>
+        <select name="jabatan_id" id="jabatan_id" class="w-full border border-gray-300 px-2 py-1 cursor-pointer rounded" data-register-user-jabatan_id>
+
           <option value="">--Pilih jabatan--</option>
-          <option value="admin" <?= ($user['jabatan'] ?? '') === 'admin' ? 'selected' : '' ?>>Admin</option>
-          <option value="kepala_sekolah" <?= ($user['jabatan'] ?? '') === 'kepala_sekolah' ? 'selected' : '' ?>>Kepala Sekolah</option>
-          <option value="wakil_kepala_sekolah" <?= ($user['jabatan'] ?? '') === 'wakil_kepala_sekolah' ? 'selected' : '' ?>>Wakil Kepala Sekolah</option>
-          <option value="bendahara" <?= ($user['jabatan'] ?? '') === 'bendahara' ? 'selected' : '' ?>>Bendahara</option>
-          <option value="tu" <?= ($user['jabatan'] ?? '') === 'tu' ? 'selected' : '' ?>>TU</option>
-          <option value="guru" <?= ($user['jabatan'] ?? '') === 'guru' ? 'selected' : '' ?>>Guru</option>
-          <option value="satpam" <?= ($user['jabatan'] ?? '') === 'satpam' ? 'selected' : '' ?>>Satpam</option>
-          <option value="petugas_kebersihan" <?= ($user['jabatan'] ?? '') === 'petugas_kebersihan' ? 'selected' : '' ?>>Petugas Kebersihan</option>
+
+          <?php /** @var array $jabatan */ foreach ($jabatan as $item): ?>
+            <option value="<?= $item['id'] ?>"
+              <?= (string)($user['jabatan_id'] ?? '') === (string)$item['id'] ? 'selected' : '' ?>>
+              <?= htmlspecialchars($item['nama']) ?>
+            </option>
+          <?php endforeach; ?>
+
         </select>
-        <p class="text-sm text-red-500 ml-4 italic" data-error-field="jabatan"></p>
+        <p class="text-sm text-red-500 ml-4 italic" data-error-field="jabatan_id"></p>
       </div>
     </div>
 

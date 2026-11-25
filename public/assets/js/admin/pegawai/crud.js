@@ -51,10 +51,10 @@ async function handleTambah(){
   login_id.value = kode.kode_pegawai
 
   const namaLengkap = form.querySelector('[data-register-user-nama_lengkap]')
-  const jabatan = form.querySelector('[data-register-user-jabatan]')
+  const jabatan_id = form.querySelector('[data-register-user-jabatan_id]')
   const role = form.querySelector('[data-register-user-role]')
 
-  if(!namaLengkap || !jabatan || !role) return
+  if(!namaLengkap || !jabatan_id || !role) return
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -65,7 +65,7 @@ async function handleTambah(){
 
     if (!role.value.trim()) errors.role = 'Role wajib di isi!'
     if (!namaLengkap.value.trim()) errors.nama_lengkap = 'Nama Lengkap wajib di isi!'
-    if (!jabatan.value.trim()) errors.jabatan = 'Jabatan wajib di isi!'
+    if (!jabatan_id.value.trim()) errors.jabatan_id = 'Jabatan wajib di isi!'
 
     if (Object.keys(errors).length) {
       showValidation(errors)
@@ -124,9 +124,10 @@ function handleUpdate(){
   if(!kode_pegawai || !login_id) return 
 
   const namaLengkap = form.querySelector('[data-register-user-nama_lengkap]')
-  const jabatan = form.querySelector('[data-register-user-jabatan]')
+  const jabatan_id = form.querySelector('[data-register-user-jabatan_id]')
   const role = form.querySelector('[data-register-user-role]')
-  if(!namaLengkap || !jabatan || !role) return
+
+  if(!namaLengkap || !jabatan_id || !role) return
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
@@ -137,7 +138,7 @@ function handleUpdate(){
 
     if (!role.value.trim()) errors.role = 'Role wajib di isi!'
     if (!namaLengkap.value.trim()) errors.nama_lengkap = 'Nama Lengkap wajib di isi!'
-    if (!jabatan.value.trim()) errors.jabatan = 'Jabatan wajib di isi!'
+    if (!jabatan_id.value.trim()) errors.jabatan_id = 'Jabatan wajib di isi!'
 
     if (Object.keys(errors).length) {
       showValidation(errors)

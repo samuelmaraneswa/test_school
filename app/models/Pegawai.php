@@ -58,12 +58,12 @@ class Pegawai
 
   public function insert(array $data)
   {
-    $sql = "insert into pegawai (user_id, kode_pegawai, jabatan) values (:user_id, :kode_pegawai, :jabatan)";
+    $sql = "insert into pegawai (user_id, kode_pegawai, jabatan_id) values (:user_id, :kode_pegawai, :jabatan_id)";
     $stmt = $this->db->prepare($sql);
     $stmt->execute([
       'user_id' => $data['user_id'],
       'kode_pegawai' => $data['kode_pegawai'],
-      'jabatan' => $data['jabatan'],
+      'jabatan_id' => $data['jabatan_id'],
     ]);
 
     return $this->db->lastInsertId();
@@ -100,12 +100,12 @@ class Pegawai
 
   public function update(array $data)
   {
-    $sql = "update pegawai set kode_pegawai = :kode_pegawai, jabatan = :jabatan where user_id = :user_id";
+    $sql = "update pegawai set kode_pegawai = :kode_pegawai, jabatan_id = :jabatan_id where user_id = :user_id";
     $stmt = $this->db->prepare($sql);
     $stmt->execute([
       'user_id' => $data['id'],
       'kode_pegawai' => $data['kode_pegawai'],
-      'jabatan' => $data['jabatan'],
+      'jabatan_id' => $data['jabatan_id'],
     ]);
   }
 
