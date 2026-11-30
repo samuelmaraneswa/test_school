@@ -45,6 +45,7 @@ export async function initTable(page = null){
       <tr class="odd:bg-white even:bg-gray-200">
         <td class="px-4 py-2">${(data.pagination.current_page - 1) * data.pagination.limit + index + 1}</td>
         <td class="px-4 py-2">${item.nama}</td>
+        
         <td class="px-4 py-2">
           <span class="${Number(item.is_active) === 1
             ? 'bg-green-100 text-green-700'
@@ -52,8 +53,12 @@ export async function initTable(page = null){
             ${Number(item.is_active) === 1 ? 'Aktif' : 'Nonaktif'}
           </span>
         </td>
+
         <td class="px-4 py-2 flex items-center gap-3">
-          <button class="bg-green-600 px-2 py-1 hover:bg-green-700 text-white rounded cursor-pointer" data-action="edit-tahun-ajaran" data-id="${item.id}">Edit</button>
+
+          <button class="bg-green-600 px-2 py-1 hover:bg-green-700 text-white rounded cursor-pointer" data-action="edit-tahun-ajaran" data-id="${item.id}">
+            Edit
+          </button>
 
           <button
             type="button"

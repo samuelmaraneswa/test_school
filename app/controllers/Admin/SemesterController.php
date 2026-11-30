@@ -248,7 +248,7 @@ class SemesterController extends Controller{
 
       $this->pdo->beginTransaction();
 
-      $semesterModel->toggle($id, $newStatus);
+      $semesterModel->toggle($id, $newStatus); 
 
       $this->pdo->commit();
 

@@ -1,6 +1,9 @@
 import { initCRUDKelas } from "./admin/kelas/crud.js";
 import { initSearchKelas } from "./admin/kelas/search.js";
 import { initTableKelas } from "./admin/kelas/table.js";
+import { initCRUDMapel } from "./admin/mapel/crud.js";
+import { initSearchMapel } from "./admin/mapel/search.js";
+import { initTableMapel } from "./admin/mapel/table.js";
 import { initCRUDPegawai } from "./admin/pegawai/crud.js";
 import { loadPegawai } from "./admin/pegawai/loadPegawai.js";
 import { initSearchPegawai } from "./admin/pegawai/pegawaiSearch.js";
@@ -14,10 +17,12 @@ import { initTable } from "./admin/tahun_ajaran/table.js";
 
 export function initFunctions(){
   // pegawai
-  initPegawaiState()
-  loadPegawai()
-  initCRUDPegawai()
-  initSearchPegawai()
+  if(document.querySelector('[data-admin-pegawai-table]')){
+    initPegawaiState()
+    loadPegawai()
+    initCRUDPegawai()
+    initSearchPegawai() 
+  }
 
   // tahun ajaran
   initTable()
@@ -33,4 +38,9 @@ export function initFunctions(){
   initCRUDKelas()
   initTableKelas()
   initSearchKelas()
+
+  // mapel
+  initCRUDMapel()
+  initTableMapel()
+  initSearchMapel()
 }

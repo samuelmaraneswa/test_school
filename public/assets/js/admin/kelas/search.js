@@ -69,7 +69,7 @@ export function initSearchKelas(){
       const data = await res.json()
       console.log(data)
 
-      if(!res.ok){
+      if(!res.ok){ 
         Swal.fire({
           icon: 'error',
           title: 'Gagal',

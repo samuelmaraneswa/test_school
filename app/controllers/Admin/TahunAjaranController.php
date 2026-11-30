@@ -16,7 +16,7 @@ class TahunAjaranController extends Controller{
     AuthMiddleware::handle();
   }
 
-  public function index()
+  public function index() 
   {
     try{
       $page = max(1, (int) ($_GET['page'] ?? 1));

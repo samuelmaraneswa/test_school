@@ -18,6 +18,7 @@ export async function loadPegawai() {
   })
 
   const data = await res.json()
+  // console.log(data)
 
   if (uiStatePegawai.page !== data.pagination.current_page) {
     uiStatePegawai.page = data.pagination.current_page
