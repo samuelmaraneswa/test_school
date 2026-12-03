@@ -11,6 +11,9 @@ import { initPegawaiState } from "./admin/pegawai/statePegawai.js";
 import { initCRUDSemester } from "./admin/semester/crud.js";
 import { initSearchSemester } from "./admin/semester/search.js";
 import { initTableSemester } from "./admin/semester/table.js";
+import { initCRUDKurikulumMerdeka } from "./admin/struktur-kurikulum/crud.js";
+import { initSearchKurikulumMerdeka } from "./admin/struktur-kurikulum/search.js";
+import { initTableKurikulumMerdeka } from "./admin/struktur-kurikulum/table.js";
 import { initCRUDTahunAjaran } from "./admin/tahun_ajaran/crud.js";
 import { initSearch } from "./admin/tahun_ajaran/search.js";
 import { initTable } from "./admin/tahun_ajaran/table.js";
@@ -43,4 +46,9 @@ export function initFunctions(){
   initCRUDMapel()
   initTableMapel()
   initSearchMapel()
+
+  // struktur kurikulum
+  initCRUDKurikulumMerdeka()
+  initTableKurikulumMerdeka()
+  initSearchKurikulumMerdeka()
 }

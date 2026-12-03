@@ -38,9 +38,13 @@ function handleSubmit(){
     modalContent.classList.add('translate-y-[3.75]')
 
     form.reset()
+    idEl.value = ''
   }
 
   btnTambah.addEventListener('click', () => {
+    form.reset()
+    idEl.value = ''
+
     openModal()
     
     title.textContent = 'Tambah Kelas'  

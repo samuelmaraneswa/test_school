@@ -57,7 +57,7 @@ class SemesterController extends Controller{
         'message' => $e->getMessage()
       ]);
       exit;
-    }
+    } 
 
     $tahun_ajaran = $this->model('TahunAjaran')->getAllForSelect();
     
@@ -140,7 +140,7 @@ class SemesterController extends Controller{
 
     echo json_encode(['success' => true, 'semester' => $semester]);
     exit;
-  }
+  } 
 
   public function update()
   {

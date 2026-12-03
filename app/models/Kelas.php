@@ -4,7 +4,7 @@ namespace App\Models;
 use PDO;
 
 class Kelas{
-  private $db;
+  private PDO $db;
 
   public function __construct(PDO $pdo)
   {

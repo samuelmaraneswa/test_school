@@ -25,6 +25,9 @@ class Validator
         [$ruleName, $parameter] = array_pad(explode(':', $rule, 2), 2, null);
 
         $value = trim((string) ($this->data[$field] ?? ''));
+        if ($value === '' && in_array('nullable', $fieldRules, true)) {
+          continue 2;
+        }
 
         switch ($ruleName) {
           case 'required':

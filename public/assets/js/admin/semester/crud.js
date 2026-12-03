@@ -42,10 +42,17 @@ function handleSubmit(){
     iconX.classList.add('translate-y-[3.75]')
 
     form.reset()
+    idEl.value = ''
+
     clearValidation()
   }
 
-  btnTambah.addEventListener('click', openModal)
+  btnTambah.addEventListener('click', () => {
+    form.reset()
+    idEl.value = ''
+
+    openModal()
+  })
   
   iconX.addEventListener('click', closeModal)
 

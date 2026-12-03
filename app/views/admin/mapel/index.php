@@ -70,7 +70,30 @@
             <span class="text-red-500 italic text-sm" data-error-field="nama"></span>
           </div>
         </div>
-        
+
+        <div class="mt-4 w-full flex">
+          <label for="kelompok_id" class="w-30 inline-block pt-1">Kelompok</label>
+          <span class="mr-2 pt-1">: </span>
+
+          <div class="flex-1 flex-col">
+            <select name="kelompok_id" id="kelompok_id"
+              class="border border-gray-300 rounded focus:outline-none cursor-pointer w-full px-2 py-1">
+
+              <option value="">-- Tanpa Kelompok --</option>
+
+              <?php /**@var array $kelompok**/ foreach ($kelompok as $item): ?>
+                <option value="<?= $item['id'] ?>"
+                  <?= (($mapel['kelompok_id'] ?? '') == $item['id']) ? 'selected' : '' ?>>
+                  <?= htmlspecialchars($item['nama']) ?>
+                </option>
+              <?php endforeach; ?>
+
+            </select>
+
+            <span class="text-red-500 italic text-sm" data-error-field="kelompok_id"></span>
+          </div>
+        </div>
+
         <div class="mt-4 w-full flex">
           <label for="kode" class="w-30 inline-block pt-1">Kode</label>
           <span class="mr-2 pt-1">: </span>

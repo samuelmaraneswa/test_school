@@ -37,30 +37,82 @@ class App
     //     $url = array_values($url);
     //   }
     // }
+
+    // ini untuk subfolder
+    // if (isset($url[0])) {
+
+    //   $folder = ucfirst($url[0]);
+
+    //   // Default controller untuk folder
+    //   if (!isset($url[1])) {
+    //     $url[1] = 'dashboard';
+    //   }
+
+    //   $controller = str_replace(
+    //     ' ',
+    //     '',
+    //     ucwords(str_replace(['_', '-'], ' ', $url[1]))
+    //   ) . 'Controller';
+
+    //   $controllerClass = "App\\Controllers\\{$folder}\\{$controller}";
+
+    //   if (class_exists($controllerClass)) {
+
+    //     $this->controller = new $controllerClass($this->pdo);
+
+    //     unset($url[0], $url[1]);
+
+    //     $url = array_values($url);
+    //   }
+    // }
+
+
+    // Controller dalam subfolder (mendukung nested)
     if (isset($url[0])) {
 
       $folder = ucfirst($url[0]);
+      $segments = array_slice($url, 1);
 
       // Default controller untuk folder
-      if (!isset($url[1])) {
-        $url[1] = 'dashboard';
+      if (empty($segments)) {
+        $segments = ['dashboard'];
       }
 
-      $controller = str_replace(
-        ' ',
-        '',
-        ucwords(str_replace(['_', '-'], ' ', $url[1]))
-      ) . 'Controller';
+      // Cari controller dari nested terdalam
+      for ($i = count($segments); $i >= 1; $i--) {
 
-      $controllerClass = "App\\Controllers\\{$folder}\\{$controller}";
+        $controllerSegments = array_slice($segments, 0, $i);
 
-      if (class_exists($controllerClass)) {
+        $controllerName = str_replace(
+          ' ',
+          '',
+          ucwords(str_replace(['_', '-'], ' ', end($controllerSegments)))
+        ) . 'Controller';
 
-        $this->controller = new $controllerClass($this->pdo);
+        $nestedFolders = array_slice($controllerSegments, 0, -1);
 
-        unset($url[0], $url[1]);
+        $namespace = $nestedFolders
+          ? '\\' . implode('\\', array_map(
+            fn($item) => str_replace(
+              ' ',
+              '',
+              ucwords(str_replace(['_', '-'], ' ', $item))
+            ),
+            $nestedFolders
+          ))
+          : '';
 
-        $url = array_values($url);
+        $controllerClass = "App\\Controllers\\{$folder}{$namespace}\\{$controllerName}";
+
+        if (class_exists($controllerClass)) {
+
+          $this->controller = new $controllerClass($this->pdo);
+
+          // Hapus URL yang sudah digunakan untuk controller
+          $url = array_slice($url, $i + 1);
+
+          break;
+        }
       }
     }
 

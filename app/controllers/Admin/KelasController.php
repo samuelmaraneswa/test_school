@@ -49,7 +49,7 @@ class KelasController extends Controller{
           ],
         ]);
         exit;
-      }
+      } 
     }catch(Throwable $e){
       error_log("GetAll Kelas: " . $e->getMessage());
 
@@ -60,7 +60,7 @@ class KelasController extends Controller{
       exit;
     }
     $this->dashboardView('admin/kelas/index');
-  }
+  } 
 
   public function store()
   {

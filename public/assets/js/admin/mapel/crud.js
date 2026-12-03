@@ -4,7 +4,7 @@ import { initTableMapel } from "./table.js"
 
 export function initCRUDMapel(){
   handleSubmit()
-  handleDelete()
+  handleToggle()
 }
 
 function handleSubmit(){
@@ -21,10 +21,11 @@ function handleSubmit(){
   if(!form || !title) return
 
   const nama = form.querySelector('[name="nama"]')
+  const kelompok = form.querySelector('[name="kelompok_id"]')
   const kode = form.querySelector('[name="kode"]')
   const idEl = form.querySelector('[name="id"]')
 
-  if(!nama || !kode || !idEl) return
+  if(!nama || !kelompok || !kode || !idEl) return
 
   function openModal(){
     modal.classList.remove('opacity-0', 'invisible')
@@ -76,6 +77,7 @@ function handleSubmit(){
 
       idEl.value = data.mapel.id
       nama.value = data.mapel.nama
+      kelompok.value = data.mapel.kelompok_id ?? ''
       kode.value = data.mapel.kode
 
       clearValidation()
@@ -136,15 +138,15 @@ function handleSubmit(){
   })
 }
 
-function handleDelete(){
+function handleToggle(){
   const tbody = document.querySelector('[admin-table-mapel]')
   if(!tbody) return
 
   tbody.addEventListener('click', async (e) => {
     const btnHapus = e.target.closest('[data-action="toggle-aktivasi-mapel"]')
     if(!btnHapus) return
-// console.log(btnHapus)
-    const result = await showWarning('Apakah kamu yakin ingin menghapus mata pelajaran ini?')
+
+    const result = await showWarning('Apakah kamu yakin ingin mengubah status mata pelajaran ini?')
     if(!result.isConfirmed) return
     
     const id = btnHapus.dataset.id
@@ -163,7 +165,7 @@ function handleDelete(){
       })
 
       const data = await res.json()
-      console.log(data)
+      // console.log(data)
 
       if(!res.ok){
         Swal.fire({

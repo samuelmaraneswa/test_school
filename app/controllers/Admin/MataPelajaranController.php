@@ -63,7 +63,9 @@ class MataPelajaranController extends Controller{
       exit;
     }
 
-    $this->dashboardView('admin/mapel/index');
+    $data['kelompok'] = $this->model('KelompokMapel')->getAll();
+
+    $this->dashboardView('admin/mapel/index', $data);
   }
 
   public function store()
@@ -82,11 +84,13 @@ class MataPelajaranController extends Controller{
       }
 
       $data['nama'] = $_POST['nama'] ?? '';
+      $data['kelompok_id'] = !empty($_POST['kelompok_id']) ? (int) $_POST['kelompok_id'] : null;
       $data['kode'] = $_POST['kode'] ?? '';
 
       $validator = new Validator($this->pdo, $data);
       $validator->validate([
         'nama' => 'required|unique:mata_pelajaran,nama',
+        'kelompok_id' => 'nullable|exists:kelompok_mata_pelajaran,id',
         'kode' => 'required|unique:mata_pelajaran,kode',
       ]);
 
@@ -133,7 +137,7 @@ class MataPelajaranController extends Controller{
   {
     try {
       if ($_SERVER['REQUEST_METHOD'] !== "POST") {
-        header("Location: " . 'admin/tahun-ajaran');
+        header("Location: " . 'admin/mata-pelajaran');
         exit;
       }
 
@@ -144,12 +148,14 @@ class MataPelajaranController extends Controller{
 
       $data['id'] = $_POST['id'] ?? '';
       $data['nama'] = $_POST['nama'] ?? '';
+      $data['kelompok_id'] = ($_POST['kelompok_id'] ?? '') === '' ? null : $_POST['kelompok_id'];
       $data['kode'] = $_POST['kode'] ?? '';
 
       $validator = new Validator($this->pdo, $data);
       $validator->validate([
         'id' => 'required',
         'nama' => 'required|unique:mata_pelajaran,nama,' . $data['id'],
+        'kelompok_id' => 'nullable|exists:kelompok_mata_pelajaran,id',
         'kode' => 'required|unique:mata_pelajaran,kode,' . $data['id'],
       ]);
 

@@ -14,9 +14,10 @@ class MataPelajaran{
 
   public function insert(array $data)
   {
-    $stmt = $this->db->prepare("insert into mata_pelajaran (nama, kode) values (:nama, :kode)");
+    $stmt = $this->db->prepare("insert into mata_pelajaran (nama, kelompok_id, kode) values (:nama, :kelompok_id, :kode)");
     $stmt->execute([
       'nama' => $data['nama'],
+      'kelompok_id' => $data['kelompok_id'],
       'kode' => $data['kode'],
     ]);
 
@@ -40,6 +41,14 @@ class MataPelajaran{
     $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
     $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+
+  public function getAllWithoutPagination()
+  {
+    $stmt = $this->db->prepare("select * from mata_pelajaran where is_active = 1");
+    $stmt->execute();
+
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
 
@@ -99,10 +108,11 @@ class MataPelajaran{
 
   public function update(array $data)
   {
-    $stmt = $this->db->prepare("update mata_pelajaran set nama = :nama, kode = :kode where id = :id");
+    $stmt = $this->db->prepare("update mata_pelajaran set nama = :nama, kelompok_id = :kelompok_id, kode = :kode where id = :id");
     $stmt->execute([
       'id' => $data['id'],
       'nama' => $data['nama'],
+      'kelompok_id' => $data['kelompok_id'],
       'kode' => $data['kode'],
     ]);
   }

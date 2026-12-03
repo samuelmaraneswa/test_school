@@ -49,5 +49,16 @@
     </a>
   </div>
 
+  <div class="" data-submenu-wrapper>
+    <button class="flex items-center justify-between w-full px-4 py-2 border-b border-gray-200 cursor-pointer hover:bg-white hover:text-black" data-action="toggle-submenu">
+      <span>Akademik</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </button>
+
+    <div class="hidden" data-submenu>
+      <a href="<?= BASE_URL ?>/admin/struktur-kurikulum" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Struktur Kurikulum</a>
+      </div>
+  </div>
+
 
 </div>
