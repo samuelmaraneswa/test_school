@@ -11,6 +11,7 @@ export async function renderTable(data){
     <tr class="odd:bg-white even:bg-gray-100">
       <td class="px-4 py-2">${(uiStatePegawai.page - 1) * data.pagination.limit + index + 1}</td>
       <td class="px-4 py-2">${user.nama_lengkap}</td>
+      <td class="px-4 py-2">${user.nama_jabatan}</td>
       <td class="px-4 py-2">${user.login_id}</td>
       <td class="px-4 py-2 flex items-center gap-4">
         <a href="${BASE_URL}/admin/pegawai/detail/${user.id}${query ? `?${query}` : ''}"class="px-3 py-1 bg-gray-200 cursor-pointer hover:bg-gray-300 text-black rounded" data-user-id="${user.id}" data-action="navigate-admin">

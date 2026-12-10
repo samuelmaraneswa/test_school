@@ -57,7 +57,9 @@
 
     <div class="hidden" data-submenu>
       <a href="<?= BASE_URL ?>/admin/struktur-kurikulum" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Struktur Kurikulum</a>
-      </div>
+      
+      <a href="<?= BASE_URL ?>/admin/guru-mapel" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Guru Mapel</a>
+    </div>
   </div>
 
 

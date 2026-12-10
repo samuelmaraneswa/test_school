@@ -33,6 +33,14 @@ class Kelas{
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
+  
+  public function getAllWithoutPagination()
+  {
+    $stmt = $this->db->prepare("select * from kelas");
+
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
 
   public function countAll()
   {

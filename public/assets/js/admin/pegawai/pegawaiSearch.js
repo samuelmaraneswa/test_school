@@ -45,7 +45,6 @@ export function initSearchPegawai(){
       clearSuggestion()
 
       uiStatePegawai.keyword = '' 
-      uiStatePegawai.page = 1
 
       updatePegawaiURL()
       loadPegawai()

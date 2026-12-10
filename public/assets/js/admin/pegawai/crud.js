@@ -42,7 +42,7 @@ async function handleTambah(){
   }
 
   const kode = await generateKode()
-
+  // console.log(kode)
   const kode_pegawai = form.querySelector('[data-register-user-kode_pegawai]')
   const login_id = form.querySelector('[data-register-user-login_id]')
   if(!kode_pegawai || !login_id) return

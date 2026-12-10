@@ -1,3 +1,4 @@
+import { initCRUDGuruMapel } from "./admin/guru-mapel/crud.js";
 import { initCRUDKelas } from "./admin/kelas/crud.js";
 import { initSearchKelas } from "./admin/kelas/search.js";
 import { initTableKelas } from "./admin/kelas/table.js";
@@ -20,7 +21,7 @@ import { initTable } from "./admin/tahun_ajaran/table.js";
 
 export function initFunctions(){
   // pegawai
-  if(document.querySelector('[data-admin-pegawai-table]')){
+  if(document.querySelector('[data-admin-pegawai-table]') || document.querySelector('[data-form-register-pegawai]')){
     initPegawaiState()
     loadPegawai()
     initCRUDPegawai()
@@ -51,4 +52,7 @@ export function initFunctions(){
   initCRUDKurikulumMerdeka()
   initTableKurikulumMerdeka()
   initSearchKurikulumMerdeka()
+
+  // struktur kurikulum
+  initCRUDGuruMapel()
 }

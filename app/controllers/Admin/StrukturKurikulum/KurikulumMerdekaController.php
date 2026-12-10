@@ -22,7 +22,7 @@ class KurikulumMerdekaController extends Controller{
   {
     try {
       $page = max(1, (int) ($_GET['page'] ?? 1));
-      $limit = 2;
+      $limit = 20;
 
       $keyword = trim($_GET['keyword'] ?? '');
       if ($keyword !== '') {
@@ -80,7 +80,7 @@ class KurikulumMerdekaController extends Controller{
         exit;
       }
 
-      $data['kurikulum_id'] =  1;
+      $data['kurikulum_id'] =  2;
       $data['mapel_id'] = $_POST['mapel_id'] ?? 0;
       $data['tingkat'] = $_POST['tingkat'] ?? '';
       $data['fase'] = $_POST['fase'] ?? '';
@@ -160,7 +160,7 @@ class KurikulumMerdekaController extends Controller{
       }
 
       $data['id'] = $_POST['id'] ?? '';
-      $data['kurikulum_id'] = (int) 1;
+      $data['kurikulum_id'] = (int) 2;
       $data['mapel_id'] = $_POST['mapel_id'] ?? 0;
       $data['tingkat'] = $_POST['tingkat'] ?? '';
       $data['fase'] = $_POST['fase'] ?? '';

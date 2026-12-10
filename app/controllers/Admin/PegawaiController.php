@@ -50,7 +50,7 @@ class PegawaiController extends Controller{
   {
     $keyword = trim($_GET['keyword'] ?? '');
     $page = max(1, (int) ($_GET['page'] ?? 1));
-    $limit = 2;
+    $limit = 7;
 
     if ($keyword !== '') {
       $totalRows = $this->model('Pegawai')->countSearch($keyword);

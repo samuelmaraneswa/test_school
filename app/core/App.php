@@ -139,12 +139,27 @@ class App
       }
     }
 
+    // // Method
+    // if (isset($url[0]) && method_exists($this->controller, $url[0])) {
+
+    //   $this->method = $url[0];
+
+    //   unset($url[0]);
+    // }
+
     // Method
-    if (isset($url[0]) && method_exists($this->controller, $url[0])) {
+    if (isset($url[0])) {
 
-      $this->method = $url[0];
+      $method = lcfirst(str_replace(
+        ' ',
+        '',
+        ucwords(str_replace('-', ' ', $url[0]))
+      ));
 
-      unset($url[0]);
+      if (method_exists($this->controller, $method)) {
+        $this->method = $method;
+        unset($url[0]);
+      }
     }
 
     // Params

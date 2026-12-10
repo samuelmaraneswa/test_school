@@ -32,6 +32,7 @@
         <tr class="w-full">
           <th class="px-4 py-2 text-left">No</th>
           <th class="px-4 py-2 text-left">Nama</th>
+          <th class="px-4 py-2 text-left">Jabatan</th>
           <th class="px-4 py-2 text-left">Login ID</th>
           <th class="px-4 py-2 text-left">Action</th>
         </tr>

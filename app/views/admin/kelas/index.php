@@ -66,7 +66,7 @@
 
           <div class="flex-1 flex-col">
             <input type="text" name="nama" placeholder="Nama kelas" value="<?= $kelas['nama'] ?? '' ?>" class="w-full border border-gray-400 px-2 py-1 rounded focus:outline-none" autocomplete="off">
-            <span class="text-red-500 italic text-sm" data-error-field="nama">test</span>
+            <span class="text-red-500 italic text-sm" data-error-field="nama"></span>
           </div>
         </div>
 
@@ -76,7 +76,7 @@
 
           <div class="flex-1 flex-col">
             <input type="text" name="tingkat" placeholder="Tingkat" value="<?= $kelas['tingkat'] ?? '' ?>" class="w-full border border-gray-400 px-2 py-1 rounded focus:outline-none" autocomplete="off">
-            <span class="text-red-500 italic text-sm" data-error-field="tingkat">test</span>
+            <span class="text-red-500 italic text-sm" data-error-field="tingkat"></span>
           </div>
         </div>
 

@@ -73,9 +73,10 @@ class Pegawai
   {
     $offset = ($page - 1) * $limit;
 
-    $sql = "SELECT u.id, u.nama_lengkap, u.login_id
+    $sql = "SELECT u.id, u.nama_lengkap, u.login_id, j.nama AS nama_jabatan
         FROM pegawai p
         JOIN users u ON p.user_id = u.id
+        JOIN jabatan j on p.jabatan_id = j.id
         WHERE u.is_active = 1
         LIMIT :limit OFFSET :offset";
     $stmt = $this->db->prepare($sql);
@@ -113,9 +114,10 @@ class Pegawai
   {
     $offset = ($page - 1) * $limit;
 
-    $sql = "SELECT u.id, u.nama_lengkap, u.login_id
+    $sql = "SELECT u.id, u.nama_lengkap, u.login_id, j.nama as nama_jabatan
         FROM pegawai p
         JOIN users u ON p.user_id = u.id
+        join jabatan j on p.jabatan_id = j.id
         WHERE u.is_active = 1
         AND u.nama_lengkap LIKE :keyword
         LIMIT :limit OFFSET :offset";
@@ -164,5 +166,13 @@ class Pegawai
   {
     $stmt = $this->db->prepare("update users set is_active = 0 where id = :id");
     return $stmt->execute(['id' => $id]);
+  }
+
+  public function getName()
+  {
+    $stmt = $this->db->prepare("select p.id, u.nama_lengkap as nama from pegawai p join users u on p.user_id = u.id where u.is_active = 1 and u.role = 'guru'");
+
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
 }

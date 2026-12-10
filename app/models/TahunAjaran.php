@@ -23,6 +23,14 @@ class TahunAjaran{
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
   
+  public function getAllWithoutPagination()
+  {
+    $stmt = $this->db->prepare("select * from tahun_ajaran");
+
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+  
   public function getAllForSelect()
   {
     $stmt = $this->db->prepare("select * from tahun_ajaran order by tanggal_mulai desc");
