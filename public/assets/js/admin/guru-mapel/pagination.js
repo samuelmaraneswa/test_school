@@ -1,7 +1,7 @@
-export function initPaginationKurikulumMerdeka(data, onChange){
-  const pagination = document.querySelector('[admin-pagination="kurikulum-merdeka"]')
+export function initPaginationGuruMapel(data, onChange){
+  const pagination = document.querySelector('[admin-pagination="guru-mapel"]')
   if(!pagination) return
-// console.log(data);return
+// console.log(data); return
   const {current_page, total_pages} = data
 
   const isFirstPage = current_page === 1

@@ -1,17 +1,8 @@
-import { initTableKurikulumMerdeka } from "./table.js"
+import { escapeHTML } from "../../utils/validation.js"
+import { initTableGuruMapel } from "./table.js"
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char])
-}
-
-export function initSearchKurikulumMerdeka(){
-  const form = document.querySelector('[admin-search-form="kurikulum-merdeka"]')
+export function initSearchGuruMapel(){
+  const form = document.querySelector('[admin-search-form="guru-mapel"]')
   if(!form) return
 
   const input = form.querySelector('[search-input]')
@@ -44,7 +35,7 @@ export function initSearchKurikulumMerdeka(){
 
     suggestion.classList.add('hidden')
 
-    initTableKurikulumMerdeka()
+    initTableGuruMapel()
   })
 
   input.addEventListener('input', async () => {
@@ -60,14 +51,14 @@ export function initSearchKurikulumMerdeka(){
     suggestion.classList.remove('hidden')
 
     const params = new URLSearchParams({keyword})
-    const url = `${BASE_URL}/admin/struktur-kurikulum/kurikulum-merdeka/suggestion?${params.toString()}`
+    const url = `${BASE_URL}/admin/guru-mapel/suggestion?${params.toString()}`
 
     try{
       const res = await fetch(url, {
         headers: {'Accept': 'application/json'},
       })
       const data = await res.json()
-      // console.log(data); 
+      console.log(data); 
 
       if(!res.ok){ 
         Swal.fire({
@@ -79,12 +70,12 @@ export function initSearchKurikulumMerdeka(){
         return
       }
 
-      if(data.kurikulumMerdeka.length === 0){
+      if(data.guru_mapel.length === 0){
         suggestion.classList.remove('hidden')
 
         suggestion.innerHTML = `
           <div class="text-gray-400 px-3 py-2">
-            Data Kelas tidak ada.
+            Data Kurikulum Merdeka tidak ada.
           </div>
         `
         return
@@ -92,8 +83,9 @@ export function initSearchKurikulumMerdeka(){
 
       if(input.value.trim() !== keyword) return
 
-      suggestion.innerHTML = data.kurikulumMerdeka.map(item => {
-        const nama = `${item.nama_mapel} - ${item.tingkat} - Fase ${item.fase}`
+      suggestion.innerHTML = data.guru_mapel.map(item => {
+        // const nama = `${item.nama_pegawai} - ${item.nama_kurikulum} - ${item.tingkat} - ${item.nama_mapel} - ${item.nama_kelas} - ${item.nama_tahun}`
+        const nama = `${item.nama}`
 
         const safeLabel = escapeHTML(nama)
 
@@ -125,7 +117,7 @@ export function initSearchKurikulumMerdeka(){
 
     history.pushState(null, '', url)
 
-    initTableKurikulumMerdeka()
+    initTableGuruMapel()
   })
 
   suggestion.addEventListener('click', (e) => {
@@ -143,7 +135,7 @@ export function initSearchKurikulumMerdeka(){
 
     history.pushState(null, '', url)
 
-    initTableKurikulumMerdeka()
+    initTableGuruMapel()
   })
 
   input.addEventListener('keydown', (e) => {

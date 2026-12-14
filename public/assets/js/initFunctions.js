@@ -12,12 +12,14 @@ import { initPegawaiState } from "./admin/pegawai/statePegawai.js";
 import { initCRUDSemester } from "./admin/semester/crud.js";
 import { initSearchSemester } from "./admin/semester/search.js";
 import { initTableSemester } from "./admin/semester/table.js";
-import { initCRUDKurikulumMerdeka } from "./admin/struktur-kurikulum/crud.js";
-import { initSearchKurikulumMerdeka } from "./admin/struktur-kurikulum/search.js";
-import { initTableKurikulumMerdeka } from "./admin/struktur-kurikulum/table.js";
+import { initCRUDKurikulumMerdeka } from "./admin/kurikulum-merdeka/crud.js";
+import { initSearchKurikulumMerdeka } from "./admin/kurikulum-merdeka/search.js";
+import { initTableKurikulumMerdeka } from "./admin/kurikulum-merdeka/table.js";
 import { initCRUDTahunAjaran } from "./admin/tahun_ajaran/crud.js";
 import { initSearch } from "./admin/tahun_ajaran/search.js";
 import { initTable } from "./admin/tahun_ajaran/table.js";
+import { initTableGuruMapel } from "./admin/guru-mapel/table.js";
+import { initSearchGuruMapel } from "./admin/guru-mapel/search.js";
 
 export function initFunctions(){
   // pegawai
@@ -48,11 +50,13 @@ export function initFunctions(){
   initTableMapel()
   initSearchMapel()
 
-  // struktur kurikulum
+  // kurikulum merdeka
   initCRUDKurikulumMerdeka()
   initTableKurikulumMerdeka()
   initSearchKurikulumMerdeka()
 
-  // struktur kurikulum
+  // guru mapel
   initCRUDGuruMapel()
+  initTableGuruMapel()
+  initSearchGuruMapel()
 }

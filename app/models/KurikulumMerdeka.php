@@ -79,7 +79,7 @@ class KurikulumMerdeka{
 
   public function countAll()
   {
-    $stmt = $this->db->prepare("select count(*) as total from kurikulum_mata_pelajaran where kurikulum_id = 1");
+    $stmt = $this->db->prepare("select count(*) as total from kurikulum_mata_pelajaran where kurikulum_id = 2");
     $stmt->execute();
 
     return $stmt->fetch(PDO::FETCH_ASSOC)['total'];
@@ -140,7 +140,7 @@ class KurikulumMerdeka{
     $stmt->bindValue(':keyword2', $search, PDO::PARAM_STR);
     $stmt->bindValue(':keyword3', $search, PDO::PARAM_STR);
     $stmt->bindValue(':keyword4', $search, PDO::PARAM_STR);
-    $stmt->bindValue(':kurikulum_id', 1, PDO::PARAM_INT);
+    $stmt->bindValue(':kurikulum_id', 2, PDO::PARAM_INT);
 
     $stmt->execute();
 
@@ -166,7 +166,7 @@ class KurikulumMerdeka{
             OR kmp.tingkat LIKE :keyword3
             OR kmp.fase LIKE :keyword4
         )
-        AND kmp.kurikulum_id = 1
+        AND kmp.kurikulum_id = 2
         LIMIT :limit OFFSET :offset
     ");
 
@@ -196,7 +196,7 @@ class KurikulumMerdeka{
             OR kmp.tingkat LIKE :keyword3
             OR kmp.fase LIKE :keyword4
         )
-        AND kmp.kurikulum_id = 1
+        AND kmp.kurikulum_id = 2
     ");
 
     $stmt->bindValue(':keyword1', $search, PDO::PARAM_STR);

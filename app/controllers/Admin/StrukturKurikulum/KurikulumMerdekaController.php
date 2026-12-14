@@ -22,7 +22,7 @@ class KurikulumMerdekaController extends Controller{
   {
     try {
       $page = max(1, (int) ($_GET['page'] ?? 1));
-      $limit = 20;
+      $limit = 10;
 
       $keyword = trim($_GET['keyword'] ?? '');
       if ($keyword !== '') {
@@ -47,7 +47,7 @@ class KurikulumMerdekaController extends Controller{
             'current_page' => $page,
             'total_rows' => $totalRows,
             'limit' => $limit,
-            'total_pages' => $totalPages
+            'total_pages' => $totalPages 
           ],
         ]);
         exit;

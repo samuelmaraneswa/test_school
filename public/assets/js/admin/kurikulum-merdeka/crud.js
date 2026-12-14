@@ -121,7 +121,7 @@ function handleSubmit(){
       })
 
       const data = await res.json()
-      console.log(data)
+      // console.log(data)
       if(!data.success){
         if(data.errors){
           showValidation(data.errors)

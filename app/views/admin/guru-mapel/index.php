@@ -31,9 +31,9 @@
         <tr class="w-full">
           <th class="px-4 py-2 text-left">No</th>
           <th class="px-4 py-2 text-left">Pegawai</th>
-          <th class="px-4 py-2 text-left">Mata Pelajaran</th>
           <th class="px-4 py-2 text-left">Kurikulum</th>
           <th class="px-4 py-2 text-left">Tingkat</th>
+          <th class="px-4 py-2 text-left">Mata Pelajaran</th>
           <th class="px-4 py-2 text-left">Kelas</th>
           <th class="px-4 py-2 text-left">Tahun</th>
           <th class="px-4 py-2 text-left">Action</th>
@@ -118,7 +118,7 @@
 
               <option value="">-- Pilih Kurikulum Terlebih Dahulu --</option>
             </select>
-            <p class="text-sm text-red-500 ml-4 italic" data-error-field="tingkat"></p>
+            <p class="text-sm text-red-500 italic" data-error-field="tingkat"></p>
           </div>
         </div>
 

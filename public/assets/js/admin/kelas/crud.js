@@ -111,7 +111,7 @@ function handleSubmit(){
     try{
       const res = await fetch(url, {
         method: "POST",
-        body: formData
+        body: formData 
       })
 
       const data = await res.json()

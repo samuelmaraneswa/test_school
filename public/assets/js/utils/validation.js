@@ -24,3 +24,13 @@ export function toggleBtn(btn, isClicked, text = "Simpan"){
     btn.style.cursor = "pointer"
   }
 }
+
+export function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char])
+}

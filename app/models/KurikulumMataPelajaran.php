@@ -5,7 +5,7 @@ namespace App\Models;
 use PDO;
 
 class KurikulumMataPelajaran{
-  private $db;
+  private PDO $db;
 
   public function __construct(PDO $pdo)
   {
@@ -24,5 +24,20 @@ class KurikulumMataPelajaran{
     $stmt->execute();
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+
+  public function getKurikulumMapelAndTingkat(int $kurikulumId, int $mapelId, string $tingkat)
+  {
+    $sql = "select id from kurikulum_mata_pelajaran where kurikulum_id = :kurikulum_id and mata_pelajaran_id = :mapel_id and tingkat = :tingkat limit 1";
+
+    $stmt = $this->db->prepare($sql);
+
+    $stmt->bindValue(':kurikulum_id', $kurikulumId, PDO::PARAM_INT);
+    $stmt->bindValue(':mapel_id', $mapelId, PDO::PARAM_INT);
+    $stmt->bindValue(':tingkat', $tingkat);
+
+    $stmt->execute();
+
+    return $stmt->fetchColumn();
   }
 }
