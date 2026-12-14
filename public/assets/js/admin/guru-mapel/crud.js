@@ -206,6 +206,12 @@ function handleSubmit(){
     resetSelectState()
   }
 
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && !modal.classList.contains('invisible')){
+      closeModal()
+    }
+  })
+
   btnTambah.addEventListener('click', () => {
     form.reset()
     idEl.value = ''
@@ -228,7 +234,7 @@ function handleSubmit(){
     try{
       const res = await fetch(`${BASE_URL}/admin/guru-mapel/show/${id}`)
       const data = await res.json()
-      console.log(data)
+      // console.log(data)
 
       if(!data.success){
         Swal.fire({

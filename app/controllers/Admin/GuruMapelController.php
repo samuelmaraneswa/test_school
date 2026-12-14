@@ -70,7 +70,7 @@ class GuruMapelController extends Controller{
     $this->dashboardView('admin/guru-mapel/index', $data);
   }
 
-  public function loadMapel()
+  public function loadMapel() 
   {
     try{
       $data['kurikulum_id'] = (int) ($_GET['kurikulum_id'] ?? 0);

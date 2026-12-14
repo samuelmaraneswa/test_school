@@ -175,4 +175,11 @@ class Pegawai
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
+
+  public function getAllWithoutPagination()
+  {
+    $stmt = $this->db->prepare("select p.id, u.nama_lengkap as nama from pegawai p join users u on p.user_id = u.id");
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
 }

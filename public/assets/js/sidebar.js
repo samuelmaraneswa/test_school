@@ -1,32 +1,45 @@
 import { initFunctions } from "./initFunctions.js"
 
 function updateActiveMenu(url) {
-  const links = document.querySelectorAll(
-    '[data-action="navigate-admin"]'
-  )
+  const links = document.querySelectorAll('[data-action="navigate-admin"]')
 
   const currentPath = new URL(url, window.location.origin).pathname
-  const adminPath = new URL(
-    `${BASE_URL}/admin`,
-    window.location.origin
-  ).pathname
+  const adminPath = new URL(`${BASE_URL}/admin`, window.location.origin).pathname
 
   links.forEach(link => {
-    const linkPath = new URL(
-      link.href,
-      window.location.origin
-    ).pathname
+    const linkPath = new URL(link.href, window.location.origin).pathname
 
     link.classList.remove('bg-white', 'text-black')
 
-    if (
+    const isActive = (
       linkPath === currentPath ||
       (
         linkPath !== adminPath &&
         currentPath.startsWith(linkPath + '/')
       )
-    ) {
+    )
+
+    if (isActive) {
       link.classList.add('bg-white', 'text-black')
+
+      const submenuWrapper = link.closest('[data-submenu-wrapper]')
+
+      if (submenuWrapper) {
+        const submenu = submenuWrapper.querySelector('[data-submenu]')
+        const toggle = submenuWrapper.querySelector('[data-action="toggle-submenu"]')
+
+        submenu.classList.remove('hidden')
+
+        const icon = toggle.querySelector('i')
+
+        if (icon) {
+          icon.classList.remove('fa-chevron-down')
+          icon.classList.add('fa-chevron-up')
+        }
+
+        // Parent tidak diberi class aktif
+        toggle.classList.remove('bg-white', 'text-black')
+      }
     }
   })
 }

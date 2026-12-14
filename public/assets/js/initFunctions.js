@@ -20,6 +20,9 @@ import { initSearch } from "./admin/tahun_ajaran/search.js";
 import { initTable } from "./admin/tahun_ajaran/table.js";
 import { initTableGuruMapel } from "./admin/guru-mapel/table.js";
 import { initSearchGuruMapel } from "./admin/guru-mapel/search.js";
+import { initCRUDRiwayatJabatan } from "./admin/riwayat-jabatan/crud.js";
+import { initTableRiwayatJabatan } from "./admin/riwayat-jabatan/table.js";
+import { initSearchRiwayatJabatan } from "./admin/riwayat-jabatan/search.js";
 
 export function initFunctions(){
   // pegawai
@@ -59,4 +62,9 @@ export function initFunctions(){
   initCRUDGuruMapel()
   initTableGuruMapel()
   initSearchGuruMapel()
+
+  // guru mapel
+  initCRUDRiwayatJabatan()
+  initTableRiwayatJabatan()
+  initSearchRiwayatJabatan()
 }

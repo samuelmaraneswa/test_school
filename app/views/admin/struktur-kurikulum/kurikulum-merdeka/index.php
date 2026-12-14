@@ -55,7 +55,7 @@
     <div class="bg-white rounded-lg shadow-lg max-h-130 overflow-y-auto p-10">
 
       <form action="" admin-form-kurikulum-merdeka>
-        <h2 class="text-lg font-semibold" admin-title-form></h2>
+        <h2 class="text-lg font-semibold" admin-title-form></h2> 
         <hr class="mt-2 text-gray-300">
 
         <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">

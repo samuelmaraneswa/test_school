@@ -109,7 +109,7 @@ class GuruMapel{
 
     return $stmt->fetchColumn() > 0;
   }
-
+ 
   public function getById(int $id)
   {
     $sql = "select rgm.id, rgm.pegawai_id, kmp.kurikulum_id, kmp.mata_pelajaran_id, kmp.tingkat, rgm.kelas_id, rgm.tahun_ajaran_id from riwayat_guru_mapel rgm join kurikulum_mata_pelajaran kmp on rgm.kurikulum_mata_pelajaran_id = kmp.id where rgm.id = :id limit 1";

@@ -1,4 +1,4 @@
-<div class="hidden md:block md:fixed top-14 bottom-0 left-0 w-60 bg-gray-600 text-white">
+<div class="hidden md:block md:fixed top-14 bottom-0 left-0 w-60 bg-gray-600 text-white overflow-y-auto">
 
   <h1 class="font-bold text-2xl text-center py-6">Menu</h1>
 
@@ -59,8 +59,9 @@
       <a href="<?= BASE_URL ?>/admin/struktur-kurikulum" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Struktur Kurikulum</a>
       
       <a href="<?= BASE_URL ?>/admin/guru-mapel" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Guru Mapel</a>
+     
+      <a href="<?= BASE_URL ?>/admin/riwayat-jabatan" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Riwayat Jabatan</a>
     </div>
   </div>
-
 
 </div>

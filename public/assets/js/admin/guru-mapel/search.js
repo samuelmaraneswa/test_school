@@ -58,7 +58,7 @@ export function initSearchGuruMapel(){
         headers: {'Accept': 'application/json'},
       })
       const data = await res.json()
-      console.log(data); 
+      // console.log(data); 
 
       if(!res.ok){ 
         Swal.fire({

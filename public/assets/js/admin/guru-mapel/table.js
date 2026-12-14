@@ -14,7 +14,7 @@ export async function initTableGuruMapel(){
     })
     
     const data = await res.json()
-    console.log(data)
+    // console.log(data)
     const currentURL = new URL(window.location.href)
     data.pagination.current_page > 1 
       ? currentURL.searchParams.set('page', data.pagination.current_page)
@@ -46,14 +46,6 @@ export async function initTableGuruMapel(){
         <td class="px-4 py-2">
           <button type="button" class="px-2 py-1 text-white rounded bg-green-600 hover:bg-green-500 cursor-pointer" admin-action="edit-guru-mapel" data-id=${item.id}>
             Edit
-          </button>
-
-          <button 
-            type="button" 
-            admin-action="hapus-guru-mapel"
-            data-id="${item.id}"
-            class="text-white bg-red-600 hover:bg-red-500 cursor-pointer rounded px-2 py-1">
-            Hapus
           </button>
         </td>
       </tr>
