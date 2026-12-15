@@ -61,6 +61,8 @@
       <a href="<?= BASE_URL ?>/admin/guru-mapel" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Guru Mapel</a>
      
       <a href="<?= BASE_URL ?>/admin/riwayat-jabatan" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Riwayat Jabatan</a>
+      
+      <a href="<?= BASE_URL ?>/admin/riwayat-penugasan" class="block px-6 py-1 border-b border-gray-500 hover:bg-white hover:text-black text-[14px]" data-action="navigate-admin">Riwayat Penugasan</a>
     </div>
   </div>
 

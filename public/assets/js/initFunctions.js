@@ -23,6 +23,9 @@ import { initSearchGuruMapel } from "./admin/guru-mapel/search.js";
 import { initCRUDRiwayatJabatan } from "./admin/riwayat-jabatan/crud.js";
 import { initTableRiwayatJabatan } from "./admin/riwayat-jabatan/table.js";
 import { initSearchRiwayatJabatan } from "./admin/riwayat-jabatan/search.js";
+import { initCRUDRiwayatPenugasan } from "./admin/riwayat-penugasan/crud.js";
+import { initTableRiwayatPenugasan } from "./admin/riwayat-penugasan/table.js";
+import { initSearchRiwayatPenugasan } from "./admin/riwayat-penugasan/search.js";
 
 export function initFunctions(){
   // pegawai
@@ -63,8 +66,13 @@ export function initFunctions(){
   initTableGuruMapel()
   initSearchGuruMapel()
 
-  // guru mapel
+  // riwayat jabatan
   initCRUDRiwayatJabatan()
   initTableRiwayatJabatan()
   initSearchRiwayatJabatan()
+
+  // riwayat penugasan
+  initCRUDRiwayatPenugasan()
+  initTableRiwayatPenugasan()
+  initSearchRiwayatPenugasan()
 }
