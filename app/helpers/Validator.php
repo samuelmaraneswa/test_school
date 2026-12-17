@@ -182,6 +182,16 @@ class Validator
               $this->errors[$field] = "{$field} tidak ditemukan.";
             }
             break;
+
+          case 'time':
+            if ($value !== '') {
+              $time = \DateTime::createFromFormat('H:i', $value);
+
+              if (!$time || $time->format('H:i') !== $value) {
+                $this->errors[$field] = "{$field} harus berupa jam yang valid.";
+              }
+            }
+            break;
         }
       }
     }

@@ -14,7 +14,7 @@ export async function initTableRiwayatPenugasan(){
     })
     
     const data = await res.json()
-    console.log(data); 
+    // console.log(data); 
     const currentURL = new URL(window.location.href)
     data.pagination.current_page > 1 
       ? currentURL.searchParams.set('page', data.pagination.current_page)

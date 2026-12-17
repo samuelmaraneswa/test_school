@@ -1,0 +1,27 @@
+CREATE TABLE riwayat_penugasan_pegawai (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  pegawai_id bigint(20) unsigned NOT NULL,
+  jenis_penugasan_id bigint(20) unsigned NOT NULL,
+  kelas_id int(11) DEFAULT NULL,
+  tahun_ajaran_id int(10) unsigned NOT NULL,
+  created_at timestamp NOT NULL DEFAULT current_timestamp(),
+  updated_at timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  wali_kelas_id int(11) GENERATED ALWAYS AS (case when jenis_penugasan_id = 1 then kelas_id else NULL end) STORED,
+  wali_pegawai_id bigint(20) unsigned GENERATED ALWAYS AS (case when jenis_penugasan_id = 1 then pegawai_id else NULL end) STORED,
+  PRIMARY KEY (id),
+  UNIQUE KEY unique_wali_kelas (wali_kelas_id,tahun_ajaran_id),
+  UNIQUE KEY unique_wali_pegawai (wali_pegawai_id,tahun_ajaran_id),
+  KEY fk_riwayat_jenis (jenis_penugasan_id),
+  KEY fk_riwayat_kelas (kelas_id),
+  KEY fk_riwayat_tahun_ajaran (tahun_ajaran_id),
+  KEY fk_riwayat_pegawai (pegawai_id),
+  CONSTRAINT fk_riwayat_jenis FOREIGN KEY (jenis_penugasan_id) REFERENCES jenis_penugasan (id),
+  CONSTRAINT fk_riwayat_kelas FOREIGN KEY (kelas_id) REFERENCES kelas (id),
+  CONSTRAINT fk_riwayat_pegawai FOREIGN KEY (pegawai_id) REFERENCES pegawai (id),
+  CONSTRAINT fk_riwayat_tahun_ajaran FOREIGN KEY (tahun_ajaran_id) REFERENCES tahun_ajaran (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+
+ALTER TABLE riwayat_penugasan_pegawai
+ADD UNIQUE KEY unique_pegawai_penugasan_tahun
+(pegawai_id, jenis_penugasan_id, tahun_ajaran_id);

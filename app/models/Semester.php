@@ -47,6 +47,15 @@ class Semester{
     return $this->db->lastInsertId();
   }
 
+  public function getAllWithoutPagination()
+  {
+
+    $stmt = $this->db->prepare("select * from semester");
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+  
   public function getAll(int $page, int $limit)
   {
     $offset = ($page - 1) * $limit;
@@ -190,5 +199,26 @@ class Semester{
   {
     $stmt = $this->db->prepare("update semester set is_active = 0 where tahun_ajaran_id = :id");
     return $stmt->execute(['id' => $id]);
+  }
+
+  public function getNameWithTahun()
+  {
+    $stmt = $this->db->prepare("select s.id, s.nama, s.tahun_ajaran_id, ta.nama as tahun_ajaran from semester s join tahun_ajaran ta on s.tahun_ajaran_id = ta.id order by s.tahun_ajaran_id desc, s.nama asc");
+
+    $stmt->execute();
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+
+  public function cekSemesterTahunAjaran(int $semester_id, int $tahun_id) 
+  {
+    $stmt = $this->db->prepare("select count(*) from semester where id = :semester_id and tahun_ajaran_id = :tahun_id");
+
+    $stmt->execute([
+      ':semester_id' => $semester_id,
+      ':tahun_id' => $tahun_id
+    ]);
+
+    return $stmt->fetchColumn() > 0;
   }
 }

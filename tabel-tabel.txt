@@ -1,0 +1,50 @@
+No.	Tabel	Fungsi
+1	users	Akun dan autentikasi pengguna
+2	pegawai	Data identitas pegawai
+3	jabatan	Master jabatan pegawai
+4	riwayat_jabatan_pegawai	Riwayat jabatan pegawai per tahun ajaran
+5	jenis_penugasan	Master jenis penugasan
+6	riwayat_penugasan_pegawai	Riwayat penugasan, seperti wali kelas
+7	tahun_ajaran	Data tahun ajaran
+8	semester	Data semester
+9	kelas	Master kelas
+10	kurikulum	Master kurikulum
+11	mata_pelajaran	Master mata pelajaran
+12	kurikulum_mata_pelajaran	Struktur mata pelajaran berdasarkan kurikulum
+
+2. Gambaran hubungan tabel yang sudah selesai
+Berikut gambaran sederhananya:
+Manajemen pengguna dan pegawai
+users
+
+pegawai
+
+jabatan
+
+Master jabatan
+
+riwayat_jabatan_pegawai
+
+Riwayat jabatan
+
+
+jenis_penugasan → riwayat_penugasan_pegawai
+
+Penugasan wali kelas dan lainnya
+
+
+Manajemen akademik
+tahun_ajaran
+
+semester
+
+kelas
+
+kurikulum
+
+
+mata_pelajaran
+
+kurikulum_mata_pelajaran
+
+Pengaturan mapel, tingkat, fase, dan jenis

@@ -26,6 +26,8 @@ import { initSearchRiwayatJabatan } from "./admin/riwayat-jabatan/search.js";
 import { initCRUDRiwayatPenugasan } from "./admin/riwayat-penugasan/crud.js";
 import { initTableRiwayatPenugasan } from "./admin/riwayat-penugasan/table.js";
 import { initSearchRiwayatPenugasan } from "./admin/riwayat-penugasan/search.js";
+import { initCRUDJadwalPelajaran } from "./admin/jadwal-pelajaran/crud.js";
+import { initTableJadwalPelajaran } from "./admin/jadwal-pelajaran/table.js";
 
 export function initFunctions(){
   // pegawai
@@ -75,4 +77,8 @@ export function initFunctions(){
   initCRUDRiwayatPenugasan()
   initTableRiwayatPenugasan()
   initSearchRiwayatPenugasan()
+
+  // riwayat penugasan
+  initCRUDJadwalPelajaran()
+  initTableJadwalPelajaran()
 }

@@ -249,8 +249,14 @@
   .right-2 {
     right: calc(var(--spacing) * 2);
   }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
   .right-4 {
     right: calc(var(--spacing) * 4);
+  }
+  .right-5 {
+    right: calc(var(--spacing) * 5);
   }
   .right-10 {
     right: calc(var(--spacing) * 10);
@@ -372,6 +378,12 @@
   .h-80 {
     height: calc(var(--spacing) * 80);
   }
+  .max-h-20 {
+    max-height: calc(var(--spacing) * 20);
+  }
+  .max-h-48 {
+    max-height: calc(var(--spacing) * 48);
+  }
   .max-h-90 {
     max-height: calc(var(--spacing) * 90);
   }
@@ -383,6 +395,12 @@
   }
   .max-h-130 {
     max-height: calc(var(--spacing) * 130);
+  }
+  .max-h-132 {
+    max-height: calc(var(--spacing) * 132);
+  }
+  .max-h-135 {
+    max-height: calc(var(--spacing) * 135);
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
@@ -695,6 +713,9 @@
   .px-1\.5 {
     padding-inline: calc(var(--spacing) * 1.5);
   }
+  .px-1\.25 {
+    padding-inline: calc(var(--spacing) * 1.25);
+  }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
   }
@@ -707,6 +728,24 @@
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
   }
+  .px-\[1\.2px\] {
+    padding-inline: 1.2px;
+  }
+  .px-\[1\.5px\] {
+    padding-inline: 1.5px;
+  }
+  .px-\[1px\] {
+    padding-inline: 1px;
+  }
+  .px-\[2px\] {
+    padding-inline: 2px;
+  }
+  .px-\[4px\] {
+    padding-inline: 4px;
+  }
+  .px-\[5px\] {
+    padding-inline: 5px;
+  }
   .py-0 {
     padding-block: calc(var(--spacing) * 0);
   }
@@ -715,6 +754,9 @@
   }
   .py-1 {
     padding-block: calc(var(--spacing) * 1);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
   }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
@@ -905,6 +947,20 @@
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-gray-500);
+      }
+    }
+  }
+  .hover\:bg-gray-600 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-600);
+      }
+    }
+  }
+  .hover\:bg-gray-700 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-700);
       }
     }
   }

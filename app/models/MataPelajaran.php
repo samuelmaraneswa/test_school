@@ -147,4 +147,11 @@ class MataPelajaran{
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
+
+  public function suggestionForJadwalPelajaran(string $keyword)
+  {
+    $stmt = $this->db->prepare("select * from mata_pelajaran where nama like :keyword limit 10");
+    $stmt->execute(['keyword' => '%' . $keyword . '%']);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
 }

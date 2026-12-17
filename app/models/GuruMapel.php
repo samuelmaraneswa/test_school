@@ -264,4 +264,18 @@ class GuruMapel{
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   }
+
+  public function getRiwayatGuruMapelId(int $pegawai_id, int $mapel_id, int $kelas_id, int $tahun_id)
+  {
+    $stmt = $this->db->prepare("select rgm.id from riwayat_guru_mapel rgm join kurikulum_mata_pelajaran kmp on rgm.kurikulum_mata_pelajaran_id = kmp.id where rgm.pegawai_id = :pegawai_id and kmp.mata_pelajaran_id = :mapel_id and rgm.kelas_id = :kelas_id and rgm.tahun_ajaran_id = :tahun_id limit 1");
+
+    $stmt->execute([
+      ':pegawai_id' => $pegawai_id,
+      ':mapel_id' => $mapel_id,
+      ':kelas_id' => $kelas_id,
+      ':tahun_id' => $tahun_id
+    ]);
+
+    return $stmt->fetchColumn() ?: null;
+  }
 }
